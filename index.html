@@ -5,44 +5,55 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>bad decisions</title>
   <style>
+    :root {
+      --bg: #f7f4ed;
+      --bg-2: #efe7da;
+      --panel: #fffdf8;
+      --text: #1b1b1b;
+      --muted: #5f5a52;
+      --line: #222;
+      --accent: #1ea896;
+      --accent-dark: #16786b;
+      --accent-soft: #d9f4ef;
+      --shadow: #1b1b1b;
+      --warn: #f3c94b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       font-family: Arial, Helvetica, sans-serif;
       background:
-        linear-gradient(to bottom, #ffffff 0%, #f8f8f8 100%);
-      color: #111;
-      background-image:
-        repeating-linear-gradient(
-          0deg,
-          rgba(255,0,0,0.03) 0px,
-          rgba(255,0,0,0.03) 1px,
-          transparent 1px,
-          transparent 32px
-        );
+        radial-gradient(circle at top left, rgba(30,168,150,0.10), transparent 30%),
+        linear-gradient(to bottom, var(--bg) 0%, var(--bg-2) 100%);
+      color: var(--text);
       overflow-x: hidden;
       position: relative;
       cursor: crosshair;
     }
 
     a {
-      color: #c40000;
+      color: var(--accent-dark);
       text-decoration: none;
       font-weight: bold;
     }
 
     a:hover {
       text-decoration: underline;
-      background: #ffe5e5;
+      background: rgba(30,168,150,0.12);
     }
 
     .top-strip {
-      background: #000;
+      background: var(--line);
       color: #fff;
       font-size: 11px;
-      padding: 6px 10px;
+      padding: 7px 10px;
       text-transform: uppercase;
       letter-spacing: 1px;
-      border-bottom: 2px solid #c40000;
+      border-bottom: 2px solid var(--accent);
       white-space: nowrap;
       overflow: hidden;
       position: relative;
@@ -61,37 +72,63 @@
     }
 
     .header {
-      background: linear-gradient(to bottom, #d40000, #9a0000);
-      color: white;
+      background:
+        linear-gradient(135deg, var(--accent) 0%, #58c7b8 55%, #7fded1 100%);
+      color: #fff;
       text-align: center;
-      padding: 20px 12px 18px;
-      border-bottom: 4px solid #000;
-      box-shadow: inset 0 -2px 0 rgba(255,255,255,0.15);
+      padding: 22px 14px 18px;
+      border-bottom: 3px solid var(--line);
       position: relative;
       z-index: 20;
       overflow: hidden;
     }
 
+    .header::before,
+    .header::after {
+      content: "";
+      position: absolute;
+      background: rgba(255,255,255,0.18);
+      border: 2px solid rgba(255,255,255,0.22);
+      transform: rotate(-8deg);
+    }
+
+    .header::before {
+      width: 90px;
+      height: 22px;
+      top: 10px;
+      left: -14px;
+    }
+
+    .header::after {
+      width: 70px;
+      height: 18px;
+      bottom: 12px;
+      right: -10px;
+      transform: rotate(12deg);
+    }
+
     .header h1 {
       margin: 0;
-      font-size: 46px;
-      letter-spacing: 5px;
+      font-size: 38px;
+      line-height: 1;
+      letter-spacing: 3px;
       text-transform: lowercase;
     }
 
     .header .sub {
       margin-top: 8px;
       font-size: 12px;
-      letter-spacing: 2px;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
     }
 
     .ticker-wrap {
-      margin-top: 10px;
-      border: 2px solid #000;
-      background: rgba(255,255,255,0.12);
+      margin-top: 12px;
+      border: 2px solid var(--line);
+      background: rgba(255,255,255,0.22);
       overflow: hidden;
       white-space: nowrap;
+      box-shadow: 3px 3px 0 rgba(0,0,0,0.18);
     }
 
     .ticker {
@@ -101,8 +138,8 @@
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 1px;
-      padding-top: 6px;
-      padding-bottom: 6px;
+      padding-top: 7px;
+      padding-bottom: 7px;
     }
 
     @keyframes ticker {
@@ -111,44 +148,44 @@
     }
 
     .nav {
-      background: #fff;
-      border-bottom: 2px solid #c40000;
+      background: var(--panel);
+      border-bottom: 2px solid var(--line);
       text-align: center;
-      padding: 10px;
+      padding: 10px 8px;
       font-size: 13px;
       position: relative;
       z-index: 20;
-    }
-
-    .nav a {
-      margin: 0 10px;
-      display: inline-block;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 14px;
     }
 
     .container {
       max-width: 1120px;
-      margin: 18px auto;
-      padding: 0 14px 30px;
+      margin: 14px auto 0;
+      padding: 0 12px 28px;
       position: relative;
       z-index: 10;
     }
 
     .layout {
       display: grid;
-      grid-template-columns: 290px 1fr;
-      gap: 18px;
+      grid-template-columns: 1fr;
+      gap: 16px;
       position: relative;
       z-index: 10;
     }
 
     .box {
-      background: #fff;
-      border: 2px solid #c40000;
-      margin-bottom: 18px;
-      box-shadow: 4px 4px 0 #000;
+      background: var(--panel);
+      border: 2px solid var(--line);
+      margin-bottom: 0;
+      box-shadow: 5px 5px 0 var(--shadow);
       position: relative;
       overflow: hidden;
       transform-origin: center;
+      border-radius: 14px;
     }
 
     .box::after {
@@ -158,53 +195,53 @@
       pointer-events: none;
       background-image: repeating-linear-gradient(
         0deg,
-        rgba(0,0,0,0.015) 0px,
-        rgba(0,0,0,0.015) 1px,
+        rgba(0,0,0,0.012) 0px,
+        rgba(0,0,0,0.012) 1px,
         transparent 1px,
-        transparent 3px
+        transparent 4px
       );
     }
 
     .box:hover {
-      transform: translate(-2px, -2px) rotate(-0.15deg);
-      box-shadow: 8px 8px 0 #000;
+      transform: translate(-2px, -2px) rotate(-0.12deg);
+      box-shadow: 8px 8px 0 var(--shadow);
       transition: 0.15s ease;
     }
 
     .box-title {
-      background: #c40000;
-      color: #fff;
-      padding: 8px 10px;
+      background: var(--accent-soft);
+      color: var(--text);
+      padding: 10px 12px;
       font-size: 13px;
       font-weight: bold;
       text-transform: uppercase;
       letter-spacing: 1px;
-      border-bottom: 2px solid #000;
+      border-bottom: 2px solid var(--line);
       position: relative;
       z-index: 4;
     }
 
     .box-content {
-      padding: 12px;
+      padding: 14px 12px;
       font-size: 14px;
-      line-height: 1.55;
+      line-height: 1.58;
       position: relative;
       z-index: 4;
     }
 
     .mini {
       font-size: 12px;
-      color: #555;
+      color: var(--muted);
     }
 
     .status-light {
       display: inline-block;
       width: 9px;
       height: 9px;
-      background: #00c700;
+      background: #00c768;
       border-radius: 50%;
       margin-right: 6px;
-      box-shadow: 0 0 8px #00c700;
+      box-shadow: 0 0 8px #00c768;
       vertical-align: middle;
       animation: pulse 1.4s infinite;
     }
@@ -221,28 +258,30 @@
     }
 
     .stamp {
-      border: 1px solid #000;
-      background: #f6f6f6;
+      border: 1px solid var(--line);
+      background: #fff;
       padding: 6px 8px;
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
       transition: transform 0.15s ease, background 0.15s ease;
+      border-radius: 999px;
     }
 
     .stamp:hover {
       transform: rotate(-2deg) scale(1.04);
-      background: #ffeaea;
+      background: var(--accent-soft);
     }
 
     .badge {
-      border: 1px solid #000;
-      background: #fff6f6;
+      border: 1px solid var(--line);
+      background: #fff;
       padding: 5px 7px;
       font-size: 10px;
       text-transform: uppercase;
       letter-spacing: 0.8px;
-      box-shadow: 2px 2px 0 #000;
+      box-shadow: 2px 2px 0 var(--shadow);
+      border-radius: 8px;
     }
 
     .hero-note {
@@ -251,7 +290,7 @@
     }
 
     .quote {
-      border-left: 4px solid #c40000;
+      border-left: 4px solid var(--accent);
       padding-left: 10px;
       margin: 10px 0;
       font-style: italic;
@@ -260,29 +299,30 @@
 
     .plans-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      grid-template-columns: 1fr;
+      gap: 14px;
     }
 
     .plan-card {
-      border: 2px solid #000;
+      border: 2px solid var(--line);
       background: #fff;
-      box-shadow: 4px 4px 0 #000;
+      box-shadow: 4px 4px 0 var(--shadow);
       position: relative;
       overflow: hidden;
+      border-radius: 14px;
     }
 
     .plan-card:hover {
       transform: translate(-2px, -2px);
-      box-shadow: 7px 7px 0 #000;
+      box-shadow: 7px 7px 0 var(--shadow);
       transition: 0.15s ease;
     }
 
     .plan-head {
-      background: #111;
+      background: var(--line);
       color: #fff;
-      padding: 10px;
-      border-bottom: 2px solid #c40000;
+      padding: 10px 12px;
+      border-bottom: 2px solid var(--accent);
       text-transform: uppercase;
       font-size: 12px;
       letter-spacing: 1px;
@@ -290,11 +330,11 @@
     }
 
     .plan-head.live {
-      background: #c40000;
+      background: var(--accent-dark);
     }
 
     .plan-head.soon {
-      background: #666;
+      background: #777;
     }
 
     .plan-body {
@@ -309,7 +349,7 @@
 
     .plan-sub {
       font-size: 12px;
-      color: #666;
+      color: var(--muted);
       margin-bottom: 12px;
       text-transform: uppercase;
       letter-spacing: 1px;
@@ -327,21 +367,22 @@
     .coming-soon-overlay {
       display: inline-block;
       margin-top: 12px;
-      border: 2px solid #000;
-      background: #ffe000;
+      border: 2px solid var(--line);
+      background: var(--warn);
       color: #000;
       padding: 6px 9px;
       font-size: 10px;
       text-transform: uppercase;
       font-weight: bold;
       letter-spacing: 1px;
-      box-shadow: 2px 2px 0 #000;
+      box-shadow: 2px 2px 0 var(--shadow);
+      border-radius: 8px;
     }
 
     .button {
       appearance: none;
-      border: 2px solid #000;
-      background: #c40000;
+      border: 2px solid var(--line);
+      background: var(--accent);
       color: #fff;
       padding: 10px 12px;
       font-family: inherit;
@@ -350,34 +391,35 @@
       text-transform: uppercase;
       letter-spacing: 1px;
       cursor: pointer;
-      box-shadow: 3px 3px 0 #000;
+      box-shadow: 3px 3px 0 var(--shadow);
       display: inline-block;
       margin-top: 12px;
+      border-radius: 10px;
     }
 
     .button:hover {
       transform: translate(-1px, -1px);
-      box-shadow: 5px 5px 0 #000;
-      background: #a50000;
+      box-shadow: 5px 5px 0 var(--shadow);
+      background: var(--accent-dark);
       transition: 0.12s ease;
       text-decoration: none;
     }
 
     .two-col {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 18px;
+      grid-template-columns: 1fr;
+      gap: 16px;
     }
 
     .item-list .item {
       padding: 10px 0;
-      border-bottom: 1px dashed #c40000;
+      border-bottom: 1px dashed var(--accent-dark);
       transition: transform 0.15s ease, background 0.15s ease;
     }
 
     .item-list .item:hover {
       transform: translateX(4px);
-      background: rgba(255, 230, 230, 0.45);
+      background: rgba(30,168,150,0.09);
     }
 
     .item-list .item:last-child {
@@ -385,34 +427,26 @@
     }
 
     .footer {
-      margin-top: 26px;
+      margin-top: 24px;
       text-align: center;
       font-size: 12px;
-      color: #444;
-      padding: 18px 10px 30px;
-      border-top: 2px solid #c40000;
+      color: var(--muted);
+      padding: 18px 10px 28px;
+      border-top: 2px solid var(--accent);
       position: relative;
       z-index: 20;
-    }
-
-    .warning {
-      color: #c40000;
-      font-weight: bold;
-      text-transform: uppercase;
-      font-size: 12px;
-      letter-spacing: 1px;
     }
 
     .under-construction {
       display: inline-block;
       margin-top: 10px;
-      border: 2px solid #000;
+      border: 2px solid var(--line);
       background: repeating-linear-gradient(
         45deg,
-        #ffe000 0px,
-        #ffe000 8px,
-        #000 8px,
-        #000 16px
+        var(--warn) 0px,
+        var(--warn) 8px,
+        #111 8px,
+        #111 16px
       );
       color: #000;
       padding: 6px 9px;
@@ -421,9 +455,9 @@
       font-weight: bold;
       letter-spacing: 1px;
       text-shadow: 1px 1px 0 #fff;
+      border-radius: 8px;
     }
 
-    /* floating cutouts */
     .floaters {
       position: fixed;
       inset: 0;
@@ -435,7 +469,7 @@
       position: absolute;
       user-select: none;
       will-change: transform;
-      opacity: 0.16;
+      opacity: 0.12;
     }
 
     .floater img {
@@ -443,8 +477,10 @@
       width: 100%;
       height: auto;
       border: 6px solid #fff;
-      box-shadow: 4px 4px 0 #000;
+      box-shadow: 4px 4px 0 var(--shadow);
       background: #fff;
+      border-radius: 10px;
+      filter: contrast(1.04) saturate(0.96);
     }
 
     .floater::before,
@@ -472,66 +508,76 @@
     }
 
     .floater-1 {
-      width: 170px;
+      width: 150px;
       top: 10%;
-      left: -8%;
+      left: -10%;
       animation: drift1 30s ease-in-out infinite alternate;
       transform: rotate(-8deg);
     }
 
     .floater-2 {
-      width: 210px;
-      top: 58%;
+      width: 180px;
+      top: 60%;
       right: -10%;
       animation: drift2 36s ease-in-out infinite alternate;
       transform: rotate(7deg);
     }
 
     .floater-3 {
-      width: 140px;
-      top: 76%;
-      left: 10%;
+      width: 120px;
+      top: 78%;
+      left: 5%;
       animation: drift3 28s ease-in-out infinite alternate;
       transform: rotate(-12deg);
     }
 
     .floater-4 {
-      width: 190px;
-      top: 20%;
-      right: 14%;
+      width: 165px;
+      top: 18%;
+      right: 8%;
       animation: drift4 34s ease-in-out infinite alternate;
       transform: rotate(10deg);
     }
 
     @keyframes drift1 {
       0%   { transform: translate(0, 0) rotate(-8deg); }
-      100% { transform: translate(45vw, 55vh) rotate(5deg); }
+      100% { transform: translate(60vw, 45vh) rotate(5deg); }
     }
 
     @keyframes drift2 {
       0%   { transform: translate(0, 0) rotate(7deg); }
-      100% { transform: translate(-58vw, -42vh) rotate(-4deg); }
+      100% { transform: translate(-68vw, -42vh) rotate(-4deg); }
     }
 
     @keyframes drift3 {
       0%   { transform: translate(0, 0) rotate(-12deg); }
-      100% { transform: translate(58vw, -44vh) rotate(7deg); }
+      100% { transform: translate(70vw, -46vh) rotate(7deg); }
     }
 
     @keyframes drift4 {
       0%   { transform: translate(0, 0) rotate(10deg); }
-      100% { transform: translate(-46vw, 52vh) rotate(-3deg); }
+      100% { transform: translate(-56vw, 48vh) rotate(-3deg); }
     }
 
-    @media (max-width: 980px) {
-      .layout,
-      .two-col,
+    @media (min-width: 760px) {
+      .container {
+        padding: 0 16px 34px;
+      }
+
+      .layout {
+        grid-template-columns: 300px 1fr;
+      }
+
+      .two-col {
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+
       .plans-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(3, 1fr);
       }
 
       .header h1 {
-        font-size: 34px;
+        font-size: 46px;
       }
     }
   </style>
@@ -547,16 +593,16 @@
 
   <div class="top-strip">
     <div class="marquee">
-      bad decisions // custom one-page artist sites // underground looking websites for producers, djs and labels // two plans live // third plan coming soon //
+      bad decisions // custom one-page websites // live hosting // built for creatives // two plans live // third plan coming soon //
     </div>
   </div>
 
   <div class="header">
     <h1>bad decisions</h1>
-    <div class="sub">custom artist pages for producers, djs & labels</div>
+    <div class="sub">custom one-page websites for creatives</div>
     <div class="ticker-wrap">
       <div class="ticker">
-        one page websites // built fast // made to feel like the artist // not another boring linktree // first two plans available now // third plan coming soon //
+        custom landing pages // artist sites // creative portfolios // event pages // fast turnaround // live hosting // not another boring template //
       </div>
     </div>
   </div>
@@ -576,10 +622,10 @@
           <div class="box-title">what this is</div>
           <div class="box-content">
             <strong>bad decisions</strong><br>
-            simple custom one-page websites for artists, producers, djs, labels and events.
+            simple custom one-page websites for creatives who want something more memorable than a plain link page.
             <p class="mini"><span class="status-light"></span>currently taking on work</p>
-            <p class="mini">vibe: clean enough to work, weird enough to be remembered</p>
-            <p class="mini">ideal for: soundcloud links, releases, event pages, press pages, artist hubs</p>
+            <p class="mini">vibe: clean enough to work, rough enough to be remembered</p>
+            <p class="mini">ideal for: launches, portfolios, bios, links, releases, events, creative projects</p>
             <div class="under-construction">two plans live now</div>
           </div>
         </div>
@@ -587,22 +633,22 @@
         <div class="box">
           <div class="box-title">what you get</div>
           <div class="box-content item-list">
-            <div class="item">custom one-page website</div>
-            <div class="item">mobile-friendly layout</div>
-            <div class="item">embeds, links, images, visuals</div>
-            <div class="item">scene-aware design, not generic template sludge</div>
-            <div class="item">hosted through GitHub Pages</div>
+            <div class="item">one custom index page</div>
+            <div class="item">mobile-friendly design</div>
+            <div class="item">links, images, embeds, sections, personality</div>
+            <div class="item">something that feels like you, not a default template</div>
+            <div class="item">live hosting</div>
           </div>
         </div>
 
         <div class="box" id="contact">
           <div class="box-title">contact</div>
           <div class="box-content">
-            <p>to book a page, send a DM or email with:</p>
+            <p>to book a page, send a message with:</p>
             <div class="item-list">
-              <div class="item">artist / project name</div>
+              <div class="item">your name / project name</div>
               <div class="item">links you want included</div>
-              <div class="item">images / artwork / logos</div>
+              <div class="item">images, artwork or logos</div>
               <div class="item">the vibe you want</div>
             </div>
             <p class="mini">replace this with your real contact details</p>
@@ -615,17 +661,17 @@
         <div class="box" id="about">
           <div class="box-title">about bad decisions</div>
           <div class="box-content hero-note">
-            bad decisions makes simple, custom one-page websites for music people who want something more interesting than a plain landing page.
-            the goal is to make pages that actually feel like the artist, instead of looking like every other template on the internet.
+            bad decisions makes simple, custom one-page websites for creatives who want something with actual character.
+            the goal is to build pages that feel personal, clear, and a bit rough around the edges in a good way.
             <div class="quote">
               made with html & bad decisions.
             </div>
             <div class="stamp-row">
               <div class="stamp">custom index pages</div>
-              <div class="stamp">artist websites</div>
-              <div class="stamp">release pages</div>
-              <div class="stamp">epk energy</div>
-              <div class="stamp">underground friendly</div>
+              <div class="stamp">creative websites</div>
+              <div class="stamp">portfolio pages</div>
+              <div class="stamp">launch pages</div>
+              <div class="stamp">not template sludge</div>
             </div>
           </div>
         </div>
@@ -641,9 +687,9 @@
                   <div class="plan-sub">available now</div>
                   <ul class="plan-list">
                     <li>one custom index page</li>
-                    <li>artist bio / about section</li>
-                    <li>links to socials + platforms</li>
-                    <li>profile image / cover image</li>
+                    <li>about / bio section</li>
+                    <li>links to socials or platforms</li>
+                    <li>image support</li>
                     <li>basic styling + layout</li>
                   </ul>
                   <a class="button" href="#">enquire now</a>
@@ -651,32 +697,32 @@
               </div>
 
               <div class="plan-card">
-                <div class="plan-head live">plan 2 — artist page</div>
+                <div class="plan-head live">plan 2 — full page</div>
                 <div class="plan-body">
                   <div class="plan-price">€€€</div>
                   <div class="plan-sub">available now</div>
                   <ul class="plan-list">
                     <li>everything in starter</li>
-                    <li>embedded latest track / release</li>
-                    <li>animated elements / stickers / extras</li>
-                    <li>custom sections like updates, guestbook, track list</li>
-                    <li>more detailed styling and personality</li>
+                    <li>more custom sections</li>
+                    <li>animation / extra visual details</li>
+                    <li>more personality and styling</li>
+                    <li>designed to feel more unique</li>
                   </ul>
                   <a class="button" href="#">enquire now</a>
                 </div>
               </div>
 
               <div class="plan-card">
-                <div class="plan-head soon">plan 3 — label / event pack</div>
+                <div class="plan-head soon">plan 3 — expanded setup</div>
                 <div class="plan-body">
                   <div class="plan-price">soon</div>
                   <div class="plan-sub">coming soon</div>
                   <ul class="plan-list">
-                    <li>multi-page label / event setup</li>
-                    <li>roster or lineup sections</li>
-                    <li>release archive / event history</li>
-                    <li>extra custom layout options</li>
-                    <li>more scalable setup</li>
+                    <li>larger project setups</li>
+                    <li>more sections or page structure</li>
+                    <li>better suited to bigger campaigns</li>
+                    <li>more scalable custom work</li>
+                    <li>for people needing more than one simple page</li>
                   </ul>
                   <div class="coming-soon-overlay">not available yet</div>
                 </div>
@@ -689,11 +735,11 @@
           <div class="box">
             <div class="box-title">why this works</div>
             <div class="box-content item-list">
-              <div class="item">people remember a page with personality</div>
-              <div class="item">gives artists one place to send people</div>
-              <div class="item">looks better than a dead profile and three random links</div>
-              <div class="item">perfect for releases, events and branding</div>
-              <div class="item">fast, simple, and actually useful</div>
+              <div class="item">people remember something with personality</div>
+              <div class="item">gives you one place to send everyone</div>
+              <div class="item">works better than a dead profile and random links</div>
+              <div class="item">simple, quick, and actually useful</div>
+              <div class="item">looks more intentional than a generic template</div>
             </div>
           </div>
 
@@ -701,11 +747,11 @@
             <div class="box-title">awards</div>
             <div class="box-content">
               <div class="badge-row">
-                <div class="badge">not linktree 2026</div>
-                <div class="badge">artist friendly</div>
-                <div class="badge">scene aware</div>
-                <div class="badge">cheap compared to agency nonsense</div>
-                <div class="badge">built by someone who gets it</div>
+                <div class="badge">not another link page</div>
+                <div class="badge">creative friendly</div>
+                <div class="badge">personality included</div>
+                <div class="badge">fast to launch</div>
+                <div class="badge">looks like effort</div>
               </div>
             </div>
           </div>
@@ -714,11 +760,12 @@
         <div class="box">
           <div class="box-title">who this is for</div>
           <div class="box-content item-list">
-            <div class="item">producers with good music and weak branding</div>
-            <div class="item">djs who want a proper home for their links</div>
-            <div class="item">labels needing a page that feels alive</div>
-            <div class="item">artists releasing independently</div>
-            <div class="item">events that need a quick proper web presence</div>
+            <div class="item">producers, djs and labels</div>
+            <div class="item">photographers and designers</div>
+            <div class="item">artists, illustrators and makers</div>
+            <div class="item">small brands and side projects</div>
+            <div class="item">events, pop-ups and launches</div>
+            <div class="item">any creative with too many links and no proper home for them</div>
           </div>
         </div>
 
